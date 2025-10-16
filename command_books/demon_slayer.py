@@ -60,7 +60,7 @@ def up(dy, target):
         RopeLift(jump=jump).main()
     else:
         FlashJump.flash_jump('up', wait_time=0.05)
-    if high_level_utils.do_util_matches2(lambda: None, lambda: config.player_pos[1] - target[1], max_wait_time=0.4):
+    if high_level_utils.do_until_matched_by_wait_time(lambda: None, lambda: config.player_pos[1] - target[1], max_wait_time=0.4):
         press(Key.JUMP, up_time=0.05, down_time=0.05)
         utils.sleep_in_floating(0.2)
 
@@ -287,7 +287,7 @@ class ChaosLock(Command):
                 utils.sleep_in_floating(0.05)
             press(Key.CHAOS_LOCK, 3, down_time=0.05, up_time=0.05)
 
-        high_level_utils.do_util_matches2(do_chaos_lock, player_pos_changed, max_wait_time=wait_pos_changing_time)
+        high_level_utils.do_until_matched_by_wait_time(do_chaos_lock, player_pos_changed, max_wait_time=wait_pos_changing_time)
 
     def main(self):
         ChaosLock.chaos_lock(self.pos_changing_threshold, self.direction, self.wait_pos_changing_time)

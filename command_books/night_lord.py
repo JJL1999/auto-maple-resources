@@ -446,7 +446,7 @@ class FlashJumpWithShowdownRandomDirection(Command):
 
     def main(self):
         key_down(self.direction)
-        time.sleep(utils.random_in_floating(0.1))
+        time.sleep(utils.random_float_in_floating(0.1))
         human_like()
         delay = 0.01
         if not self.low_jump:
@@ -467,4 +467,4 @@ class FlashJumpWithShowdownRandomDirection(Command):
             time.sleep(0.2)
         press(Key.SHOWDOWN, 2, up_time=delay)
         key_up(self.direction)
-        time.sleep(utils.random_in_floating(0.2 + self.jump_times * 0.1))
+        time.sleep(utils.random_float_in_floating(0.2 + self.jump_times * 0.1))

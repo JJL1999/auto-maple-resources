@@ -1,0 +1,23 @@
+$, target=whether_refill_familiar_gauge, value=False
+$, target=familiar_ui_key, "value=;"
+$, target=familiar_essence_key, value=.
+$, target=refill_familiar_gauge_threshold, value=25
+$, target=auto_use_wealth_potion, value=True
+$, target=whether_reconnect_when_game_disconnected, value=False
+$, target=whether_proactively_reconnect_in_a_specified_period, value=False
+$, target=proactively_reconnect_period, value=3600
+$, target=auto_stop_and_start_game_in_specified_time_enabled, value=False
+$, target=switch_skills_to_open_when_reconnect_game, "value=0"
+$, target=starter_for_game_when_reconnect, value=NexonStarter
+$, target=whether_change_channel_when_solving_runes_timeout, value=True
+$, target=change_channel_when_other_players_stay_too_long, value=True
+$, target=change_channel_key, "value=,"
+$, target=rune_alert_delay, value=75
+$, target=wealth_potion_key, value=home
+*, x=0.001, y=0.001, frequency=1, skip=False, period=0
+    WaitInFloating, duration=1
+    QuintupleStar, direction=left, walk_time=0.4, jump_times=0
+    WaitInFloating, duration=1
+    QuintupleStar, direction=right, walk_time=0.4, jump_times=0
+*, x=0.001, y=0.001, frequency=1, skip=False, adjust=False, period=125
+    SolJanus
