@@ -258,6 +258,38 @@ class KeyControl(Command):
         time.sleep(0.1)
 
 
+def press_link_skills(link_skill_names, num_press=3, num_press_random_in_floating=True):
+    interval = 0.07
+    for lsn in link_skill_names:
+        key = LinkSkill.get_skill_key(lsn)
+        down_time = 0.01
+        if lsn == 'TidalCrash':
+            num_press = 1
+            down_time = 0.1
+        elif num_press_random_in_floating:
+            num_press = random.randint(2, 4)
+        if num_press is None:
+            num_press = 0
+        press(key, num_press, down_time=down_time, up_time=0.01)
+        config.bot.random_async_press_meaningless_key(0.1)
+        utils.sleep_in_floating(interval)
+
+
+def execute_general_link_skill_template(link_skill_names, direction=None, direction_in_jumping=None, jump_times=0,
+                                        up_jump_first=False, wait_until_character_stop=True,
+                                        walk_time=0.0,
+                                        num_press=3,
+                                        num_press_random_in_floating=True,
+                                        repetitions=1):
+    execute_skill_template(lambda num_pressed: press_link_skills(link_skill_names,
+                                                                 num_press=num_pressed,
+                                                                 num_press_random_in_floating=num_press_random_in_floating),
+                           direction, direction_in_jumping, jump_times, up_jump_first, wait_until_character_stop,
+                           walk_time, num_press,
+                           num_press_random_in_floating,
+                           repetitions)
+
+
 def execute_general_skill_template(key, direction=None, direction_in_jumping=None, jump_times=0, up_jump_first=False,
                                    walk_time=0.0,
                                    num_press=3,
@@ -304,7 +336,7 @@ def execute_skill_template(exec_func, direction=None, direction_in_jumping=None,
 
         exec_func(num_press)
 
-        # config.bot.random_async_press_meaningless_key(0.03)
+        config.bot.random_async_press_meaningless_key(0.1)
         if direction:
             key_up(direction)
         if flash_jumped:
@@ -316,37 +348,6 @@ def execute_skill_template(exec_func, direction=None, direction_in_jumping=None,
         if up_jump_first:
             if wait_until_character_stop:
                 config.bot.wait_until_character_stop()
-
-
-def press_link_skills(link_skill_names, num_press=3, num_press_random_in_floating=True):
-    interval = 0.07
-    for lsn in link_skill_names:
-        key = LinkSkill.get_skill_key(lsn)
-        down_time = 0.01
-        if lsn == 'TidalCrash':
-            num_press = 1
-            down_time = 0.1
-        elif num_press_random_in_floating:
-            num_press = random.randint(2, 4)
-        if num_press is None:
-            num_press = 0
-        press(key, num_press, down_time=down_time, up_time=0.01)
-        utils.sleep_in_floating(interval)
-
-
-def execute_general_link_skill_template(link_skill_names, direction=None, direction_in_jumping=None, jump_times=0,
-                                        up_jump_first=False, wait_until_character_stop=True,
-                                        walk_time=0.0,
-                                        num_press=3,
-                                        num_press_random_in_floating=True,
-                                        repetitions=1):
-    execute_skill_template(lambda num_pressed: press_link_skills(link_skill_names,
-                                                                 num_press=num_pressed,
-                                                                 num_press_random_in_floating=num_press_random_in_floating),
-                           direction, direction_in_jumping, jump_times, up_jump_first, wait_until_character_stop,
-                           walk_time, num_press,
-                           num_press_random_in_floating,
-                           repetitions)
 
 
 class LinkSkill(Command):
